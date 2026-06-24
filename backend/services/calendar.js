@@ -86,13 +86,12 @@ async function createBookingEvent(booking) {
     start: { dateTime: start, timeZone: TIMEZONE },
     end: { dateTime: end, timeZone: TIMEZONE },
     colorId: String(VEHICLE_COLOR[vehicleType] || 1),
-    attendees: clientEmail ? [{ email: clientEmail }] : [],
   };
 
   const res = await calendar.events.insert({
     calendarId: process.env.GOOGLE_CALENDAR_ID,
     requestBody: event,
-    sendUpdates: clientEmail ? 'externalOnly' : 'none',
+    sendUpdates: 'none',
   });
 
   return res.data;
