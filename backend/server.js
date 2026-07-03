@@ -9,23 +9,17 @@ const bookingRouter = require('./routes/booking');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const ALLOWED_ORIGINS = [
-  'https://laroczka.github.io',
-  'http://localhost:8181',
-  'http://localhost:3000',
-  'http://127.0.0.1:8181',
-];
-
-app.use(
-  cors({
-    origin(origin, cb) {
-      if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
-      cb(new Error(`CORS: origin ${origin} not allowed`));
-    },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type'],
-  })
-);
+app.use(cors({
+  origin: [
+    'https://shine-autolab.com',
+    'http://shine-autolab.com',
+    'https://www.shine-autolab.com',
+    'http://www.shine-autolab.com',
+    'https://laroczka.github.io',
+  ],
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+}));
 
 app.use(express.json());
 
